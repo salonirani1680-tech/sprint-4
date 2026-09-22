@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Draft & Dispatch — Cover Letter Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <header class="app-header">
+    <div class="stamp">✉</div>
+    <div>
+      <h1>Draft &amp; Dispatch</h1>
+      <p class="tagline">Fill in the intake form, get a ready-to-send cover letter.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- LEFT: INTAKE FORM -->
+    <section class="panel form-panel">
+      <h2 class="panel-title">Intake form</h2>
+
+      <form id="letterForm">
+        <div class="field">
+          <label for="candidateName">Your name</label>
+          <input type="text" id="candidateName" required placeholder="e.g. Aarav Sharma" />
+        </div>
+
+        <div class="field">
+          <label for="jobRole">Job role you're applying for</label>
+          <input type="text" id="jobRole" required placeholder="e.g. Frontend Developer" />
+        </div>
+
+        <div class="field">
+          <label for="targetCompany">Target company</label>
+          <input type="text" id="targetCompany" required placeholder="e.g. Prodesk IT" />
+        </div>
+
+        <div class="field">
+          <label for="keySkills">Key skills (comma separated)</label>
+          <textarea id="keySkills" rows="2" required placeholder="e.g. JavaScript, REST APIs, Git, Problem solving"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="jobDescription">Job description <span class="optional">(optional — improves AI mode)</span></label>
+          <textarea id="jobDescription" rows="4" placeholder="Paste the job posting here so the letter can speak to it directly"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="resumeUpload">Upload résumé <span class="optional">(optional PDF — Phase 3)</span></label>
+          <input type="file" id="resumeUpload" accept="application/pdf" />
+          <p id="resumeStatus" class="hint"></p>
+        </div>
+
+        <div class="field mode-field">
+          <label class="mode-label">Generation mode</label>
+          <div class="mode-toggle" role="radiogroup" aria-label="Generation mode">
+            <button type="button" class="mode-btn active" data-mode="simulate">Simulated (offline)</button>
+            <button type="button" class="mode-btn" data-mode="ai">Gemini AI</button>
+          </div>
+        </div>
+
+        <div class="field api-key-field" id="apiKeyField" hidden>
+          <label for="apiKey">Gemini API key</label>
+          <input type="password" id="apiKey" placeholder="Stored only in this browser's localStorage" />
+          <p class="hint">Never commit this key. See config.js / .env notes in README.</p>
+        </div>
+
+        <button type="submit" class="generate-btn" id="generateBtn">Generate cover letter</button>
+      </form>
+    </section>
+
+    <!-- RIGHT: OUTPUT -->
+    <section class="panel output-panel">
+      <h2 class="panel-title">Generated letter</h2>
+
+      <div id="statusMessage" class="status" hidden></div>
+
+      <div id="emptyState" class="empty-state">
+        <p>Your generated cover letter will appear here.</p>
+      </div>
+
+      <article id="letterOutput" class="letter" hidden>
+        <div class="letter-meta">
+          <span id="letterDate"></span>
+        </div>
+        <div id="letterBody" class="letter-body"></div>
+      </article>
+
+      <button id="copyBtn" class="copy-btn" hidden>Copy to clipboard</button>
+    </section>
+
+  </main>
+</div>
+
+<!-- pdf.js for Phase 3 resume text extraction -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<!-- Local, gitignored file holding your real API key. Copy config.example.js -> config.js -->
+<script src="config.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
